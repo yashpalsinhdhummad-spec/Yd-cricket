@@ -49,9 +49,9 @@ if(m.b%6==0)card={t:performance.now(),a:"OVER "+m.b/6+" puri · "+m.over.reduce(
 const baseDraw=draw;
 draw=function(now){baseDraw(now);const m=S.m;if(!m||!["match","aim"].includes(S.screen))return;
 const st=m.st||{},key=m.inn+":",bat=(batter()||{}).n,bw=bowler().n,a=st[key+"b"+bat]||[0,0],c=st[key+"w"+bw]||[0,0,0];
-g.textAlign="left";g.fillStyle="#0b1d51e6";g.fillRect(8,64,384,26);g.fillStyle="#fff";g.font="700 13px system-ui";g.fillText("🏏 "+bat+" "+a[0]+" ("+a[1]+")",16,82,180);
+if(!window.BOARD){g.textAlign="left";g.fillStyle="#0b1d51e6";g.fillRect(8,64,384,26);g.fillStyle="#fff";g.font="700 13px system-ui";g.fillText("🏏 "+bat+" "+a[0]+" ("+a[1]+")",16,82,180);
 g.textAlign="right";g.fillText("🎯 "+bw+" "+c[2]+"/"+c[1]+" ("+Math.floor(c[0]/6)+"."+c[0]%6+")",384,82,180);
-g.textAlign="center";if(m.target){g.fillStyle="#ffd24a";g.fillText(Math.max(0,m.target-m.r)+" run joie · "+(m.o*6-m.b)+" ball",200,106)}
+g.textAlign="center";if(m.target){g.fillStyle="#ffd24a";g.fillText(Math.max(0,m.target-m.r)+" run joie · "+(m.o*6-m.b)+" ball",200,106)}}
 if(card&&now-card.t<3000){g.fillStyle="#000d";g.fillRect(60,250,280,64);g.fillStyle="#ffd24a";g.font="800 17px system-ui";g.fillText(card.a,200,275,260);g.fillStyle="#fff";g.font="14px system-ui";g.fillText(card.b,200,300,260)}};
 sky();setField(cfg.field||0);
 

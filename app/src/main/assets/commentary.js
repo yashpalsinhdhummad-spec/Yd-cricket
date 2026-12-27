@@ -22,7 +22,7 @@ const got=m.r-r,out=m.w>w,after=((m.st||{})[key]||[0])[0];
 streak=out?streak+1:0;
 if(out||Math.random()<.65)tell(pick(AFTER[out?"W":got===3?2:got]||AFTER[1]));
 if(out){if(streak===3)tell("हैट्रिक! क्या कमाल कर दिया, लगातार तीन विकेट!");if(m.w<10)tell("अब "+m.w+" विकेट गिर चुके हैं, नए बल्लेबाज़ मैदान पर आ रहे हैं।")}
-for(const n of [50,100])if(before<n&&after>=n)tell(n===100?bt+" का शतक! पूरा स्टेडियम खड़े होकर ताली बजा रहा है!":bt+" का अर्धशतक पूरा! बेहतरीन पारी।");
+for(const n of [50,100,150,200])if(before<n&&after>=n)tell(n>100?bt+" के "+n+" रन पूरे! ऐतिहासिक पारी!":n===100?bt+" का शतक! पूरा स्टेडियम खड़े होकर ताली बजा रहा है!":bt+" का अर्धशतक पूरा! बेहतरीन पारी।");
 if(Math.floor(r/50)<Math.floor(m.r/50))tell(batting(m)+" के "+Math.floor(m.r/50)*50+" रन पूरे।");
 const left=m.o*6-m.b,need=m.target-m.r,over=m.b%6===0,live=m.w<10&&left>0&&(m.inn===1||need>0);
 if(over)tell(m.b/6+" ओवर के बाद "+batting(m)+" का स्कोर है "+m.r+" रन, "+m.w+" विकेट पर।");

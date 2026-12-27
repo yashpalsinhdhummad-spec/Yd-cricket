@@ -182,7 +182,7 @@ const m=S.m,play=m&&(S.screen=="match"||S.screen=="aim");
 g.textAlign="center";
 if(B&&m&&userBat(m)&&now>=B.t){const w=Math.min(.3,90*2/B.dur)*300;g.fillStyle="#000a";g.fillRect(50,570,300,14);g.fillStyle="#22c55e";g.fillRect(50+.83*300-w/2,570,w,14);const p=(now-B.t)/B.dur;g.fillStyle=B.shot?"#ffd24a":"#fff";g.fillRect(50+Math.min(1,p*.83/.93)*300-3,565,6,24);g.fillStyle="#fff";g.font="700 12px system-ui";g.fillText("Marker LILA bhag ma aave tyare SWIPE",200,560)}
 if(meter){g.fillStyle="#0009";g.fillRect(40,560,320,20);g.fillStyle="#22c55e";g.fillRect(170,560,60,20);g.fillStyle="#fff";g.fillRect(38+meterPos()*320,554,5,32)}
-if(play||S.screen=="break"){g.fillStyle="#000b";g.fillRect(8,8,384,52);g.fillStyle="#fff";g.font="800 22px system-ui";g.fillText(TEAMS[userBat(m)?S.team:m.opp][0]+"  "+m.r+"/"+m.w,200,31,370);g.font="13px system-ui";g.fillText(Math.floor(m.b/6)+"."+m.b%6+" / "+m.o+" ov"+(m.target?"  ·  Target "+m.target:"")+"   "+m.last.join(" "),200,51,370)}
+if(!window.BOARD&&(play||S.screen=="break")){g.fillStyle="#000b";g.fillRect(8,8,384,52);g.fillStyle="#fff";g.font="800 22px system-ui";g.fillText(TEAMS[userBat(m)?S.team:m.opp][0]+"  "+m.r+"/"+m.w,200,31,370);g.font="13px system-ui";g.fillText(Math.floor(m.b/6)+"."+m.b%6+" / "+m.o+" ov"+(m.target?"  ·  Target "+m.target:"")+"   "+m.last.join(" "),200,51,370)}
 if(msg){g.font="900 34px system-ui";g.lineWidth=6;g.strokeStyle="#000a";g.strokeText(msg,200,200,370);g.fillStyle="#ffd24a";g.fillText(msg,200,200,370)}
 if(sub){g.font="700 14px system-ui";g.lineWidth=4;g.strokeStyle="#000a";g.strokeText(sub,200,226,370);g.fillStyle="#fff";g.fillText(sub,200,226,370)}
 requestAnimationFrame(draw)}
@@ -199,5 +199,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 <script src="match.js"></script>
 <script src="menu.js"></script>
 <script src="commentary.js"></script>
+<script src="show.js"></script>
 </body>
 </html>
