@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
             tts.setLanguage(Locale.forLanguageTag(lang));
             tts.setSpeechRate(rate);
             tts.setPitch(pitch);
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "c");
+            tts.speak(text, TextToSpeech.QUEUE_ADD, null, "c");
         }
 
         @JavascriptInterface
