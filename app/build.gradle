@@ -6,8 +6,20 @@ android {
         applicationId "com.yd.cricket"
         minSdk 24
         targetSdk 34
-        versionCode 1
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
         versionName "1.0"
+    }
+    /* one permanent key (from repository secrets) lets a new APK install over the old one */
+    def keyFile = System.getenv("KEYSTORE_FILE")
+    if (keyFile) {
+        signingConfigs {
+            debug {
+                storeFile file(keyFile)
+                storePassword System.getenv("KEYSTORE_PASS")
+                keyAlias "yd"
+                keyPassword System.getenv("KEYSTORE_PASS")
+            }
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
