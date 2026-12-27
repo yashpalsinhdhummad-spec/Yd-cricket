@@ -37,7 +37,8 @@ public class MainActivity extends Activity {
                 if (!HOST.equals(r.getUrl().getHost())) return null;
                 String path = r.getUrl().getPath().substring(1);
                 String type = path.endsWith(".js") ? "text/javascript"
-                        : path.endsWith(".mp3") ? "audio/mpeg" : "text/html";
+                        : path.endsWith(".mp3") ? "audio/mpeg"
+                        : path.endsWith(".jpg") ? "image/jpeg" : "text/html";
                 try {
                     return new WebResourceResponse(type, "UTF-8", getAssets().open(path));
                 } catch (IOException e) {
