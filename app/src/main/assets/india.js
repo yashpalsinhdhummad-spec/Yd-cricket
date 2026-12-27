@@ -19,7 +19,7 @@ scene=function(now){prevScene(now);const m=S.m;if(!m)return;
 const u=userBat(m),batT=u?S.team:m.opp,fieldT=u?m.opp:S.team,bats=u?m.me:m.them,fields=u?m.them:m.me;
 const show=(model,p,team,spare)=>model.setNum(team<LEAGUE?(p&&NUM[p.n])??"":team==IN_T&&p&&p.no!==undefined?p.no:spare,p?p.n.split(" ").pop().toUpperCase():"");
 if(!B&&H)return;
-show(striker,bats[m.w],batT,18);show(runner,bats[m.w+1],batT,45);
+show(striker,batter(),batT,18);show(runner,partner(),batT,45);
 const bw=bowler();show(bowl,bw,fieldT,93);
 const rest=fields.filter(p=>p.n!=bw.n);[keeper,...field].forEach((f,i)=>show(f,rest[i],fieldT,i+7))};
 if(S.screen=="home")home();

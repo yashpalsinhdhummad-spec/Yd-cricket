@@ -101,13 +101,14 @@ else{shot=["Drive","Pull","Cut","Loft","Flick"][rnd(5)];const skill=B.acc*.6+bow
 tm=B.acc>.8?"Perfect ball":B.acc>.5?"Saru":"Kharab ball";
 const f=window.FIELD||0;if(x<.05+Math.max(0,skill-.5)*.3+f*.035)out=["BOWLED!","CATCH OUT!","LBW!"][rnd(3)];
 else{const y=Math.random()+d*.4+f*.08;runs=y>1?6:y>.82?4:y>.65?2:y>.3?1:0}}
-if(out)runs=0;m.b++;m.r+=runs;if(out)m.w++;m.last.push(out?"W":runs);if(m.last.length>6)m.last.shift();
+if(window.judge)({out,runs}=judge(m,out,runs,shot));
+if(out&&out!="RUN OUT!")runs=0;m.b++;m.r+=runs;if(out)m.w++;m.last.push(out?"W":runs);if(m.last.length>6)m.last.shift();
 msg=out||(runs==6?"SIX!":runs==4?"FOUR!":runs?runs+" RUN":"DOT");const talk=say(out||runs);sub=(tm?tm+" · ":"")+talk;OUT=out?{t:performance.now(),k:out}:null;
 const hit=!out&&(runs>0||shot=="Defend"&&userBat(m))||out=="CATCH OUT!";
 if(hit){const ang=userBat(m)?B.ang:{Drive:0,Pull:-1.1,Cut:1.2,Sweep:-1.4,Loft:.3,Defend:0,Helicopter:-.6,Flick:-.8,Scoop:2.9}[shot];H={t:performance.now(),c:out=="CATCH OUT!",n:runs<4?runs:0,a:ang,d:out?150:runs==6?430:runs==4?330:60+runs*50,h:runs==6?190:out?130:B.loft?110:runs==4?30:10}}
 if(runs==6){shake=14;for(let i=0;i<90;i++)fx.push({x:200,y:200,vx:Math.random()*6-3,vy:Math.random()*6-4,l:90,c:"hsl("+rnd(360)+" 90% 60%)"})}
 B=null;ui.innerHTML="";const token=m;setTimeout(()=>{if(S.m===token)next()},2200)}
-function next(){const m=S.m;H=OUT=null;const done=m.w>=10||m.b>=m.o*6||m.inn==2&&m.r>=m.target;
+function next(){const m=S.m;H=OUT=null;const done=m.w>=(m.super?2:10)||m.b>=m.o*6||m.inn==2&&m.r>=m.target;
 if(!done){msg="";sub="";return userBat(m)?batUI():bowlUI()}
 if(m.inn==1){m.target=m.r+1;Object.assign(m,{inn:2,r:0,w:0,b:0,last:[]});S.screen="break";msg="INNINGS BREAK";sub="Target "+m.target;panel("<p>Have tame "+(userBat(m)?"batting":"bowling")+" karo</p>",[["Sharu karo",innings,"gold"]],"two")}
 else{S.screen="end";msg=m.r==m.target-1?"TIE!":(m.r>=m.target)==!!m.bf?"TAME JITYA! 🏆":"TAME HARYA";sub=TEAMS[m.bf?S.team:m.opp][0]+" "+m.r+"/"+m.w;panel("",[["Fari ramo",()=>match(m.o),"gold"],["Home",home]],"two")}}
@@ -200,6 +201,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 <script src="menu.js"></script>
 <script src="commentary.js"></script>
 <script src="show.js"></script>
+<script src="rules.js"></script>
 <script src="music.js"></script>
 </body>
 </html>
