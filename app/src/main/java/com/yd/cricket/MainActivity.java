@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        web.evaluateJavascript("window.appPaused=true;window.syncMusic&&syncMusic()", null);
         web.onPause();
         tts.stop();
     }
@@ -84,6 +85,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        web.evaluateJavascript("window.appPaused=false;window.syncMusic&&syncMusic()", null);
     }
 
     @Override
