@@ -29,7 +29,7 @@ function start(o,opp,round,used=[]){baseMatch(o);const m=S.m;m.opp=opp??rival(S.
 match=function(o){const old=S.m;start(o,old&&old.opp,old?old.round:0,old&&old.used?old.used.slice(0,-1):[])};
 const ROUND=["","Quarter Final","Semi Final","FINAL"];
 const baseNext=next;
-next=function(){const m=S.m;baseNext();if(S.screen!="end"||!m.round)return;const won=m.r>=m.target?false:m.r<m.target-1;
+next=function(){const m=S.m;baseNext();if(S.screen!="end"||!m.round)return;const won=m.r!=m.target-1&&(m.r>=m.target)==!!m.bf;
 if(!won)view(msg,"Tournament bahar","",[["Fari tournament",()=>start(m.o,null,1),"gold"],["Home",home]],"two");
 else if(m.round==3)view("CHAMPIONS 🏆",TEAMS[S.team][0],"",[["Home",home,"gold"]],"one");
 else view("JIT! 🎉","Havey "+ROUND[m.round+1],"",[[ROUND[m.round+1]+" ramo",()=>start(m.o,null,m.round+1,m.used),"gold"],["Home",home]],"two")};

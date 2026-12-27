@@ -16,8 +16,8 @@ squadView=function(t){leagueView(t);if(t<LEAGUE)for(const b of ui.querySelectorA
 /* shirt numbers on the players on the ground */
 const prevScene=scene;
 scene=function(now){prevScene(now);const m=S.m;if(!m)return;
-const batT=m.inn==1?S.team:m.opp,fieldT=m.inn==1?m.opp:S.team,bats=m.inn==1?m.me:m.them,fields=m.inn==1?m.them:m.me;
-const show=(model,p,team,spare)=>model.setNum(team<LEAGUE?(p&&NUM[p.n])??"":team==IN_T&&p&&p.no!==undefined?p.no:spare);
+const u=userBat(m),batT=u?S.team:m.opp,fieldT=u?m.opp:S.team,bats=u?m.me:m.them,fields=u?m.them:m.me;
+const show=(model,p,team,spare)=>model.setNum(team<LEAGUE?(p&&NUM[p.n])??"":team==IN_T&&p&&p.no!==undefined?p.no:spare,p?p.n.split(" ").pop().toUpperCase():"");
 if(!B&&H)return;
 show(striker,bats[m.w],batT,18);show(runner,bats[m.w+1],batT,45);
 const bw=bowler();show(bowl,bw,fieldT,93);

@@ -2,12 +2,12 @@
 (()=>{
 const pick=a=>a[rnd(a.length)],on=()=>cfg.lang&&!mute;
 function tell(text,fresh){if(!on())return;try{if(fresh)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=speechSynthesis.getVoices().find(v=>/^hi/i.test(v.lang));u.lang="hi-IN";if(v)u.voice=v;u.rate=1.1;speechSynthesis.speak(u)}catch(e){}}
-const team=i=>TEAMS[i][0],batting=m=>team(m.inn==1?S.team:m.opp);
+const team=i=>TEAMS[i][0],batting=m=>team(userBat(m)?S.team:m.opp),bowling=m=>team(userBat(m)?m.opp:S.team);
 
 const baseInnings=innings;
-innings=function(){baseInnings();const m=S.m;if(m.b||m.w)return;
-tell(m.inn==1?pick(["नमस्कार और स्वागत है आप सभी का!","नमस्कार दोस्तों, मैदान खचाखच भरा हुआ है!"])+" आज का मुक़ाबला है "+team(S.team)+" और "+team(m.opp)+" के बीच, "+m.o+" ओवर का मैच। पहले बल्लेबाज़ी कर रही है "+team(S.team)+"।"
-:"दूसरी पारी शुरू होने जा रही है। "+team(m.opp)+" को जीत के लिए चाहिए "+m.target+" रन।",true)};
+innings=function(){baseInnings();const m=S.m;if(S.screen=="toss"||m.b||m.w)return;
+tell(m.inn==1?pick(["नमस्कार और स्वागत है आप सभी का!","नमस्कार दोस्तों, मैदान खचाखच भरा हुआ है!"])+" आज का मुक़ाबला है "+team(S.team)+" और "+team(m.opp)+" के बीच, "+m.o+" ओवर का मैच। "+(m.toss||"")+"पहले बल्लेबाज़ी कर रही है "+batting(m)+"।"
+:"दूसरी पारी शुरू होने जा रही है। "+batting(m)+" को जीत के लिए चाहिए "+m.target+" रन।",true)};
 
 const baseDeliver=deliver;
 deliver=function(k,acc){const free=!B&&!H;baseDeliver(k,acc);if(!free||!B)return;const bw=bowler().n,bt=batter().n;
@@ -30,8 +30,8 @@ if(live&&m.inn===2&&(over||left<=6))tell("जीत के लिए चाह�
 
 const baseNext=next;
 next=function(){const m=S.m,inn=m.inn;baseNext();
-if(S.screen=="break")tell("पारी समाप्त! "+team(S.team)+" ने बनाए "+(m.target-1)+" रन। "+team(m.opp)+" के सामने "+m.target+" रनों का लक्ष्य।");
-else if(S.screen=="end"&&inn===2){const tie=m.r===m.target-1,win=m.r>=m.target?m.opp:S.team;tell(tie?"क्या मुक़ाबला! मैच टाई हो गया है!":"और इसी के साथ "+team(win)+" ने ये मैच जीत लिया! क्या शानदार खेल देखने को मिला।")}};
+if(S.screen=="break")tell("पारी समाप्त! "+bowling(m)+" ने बनाए "+(m.target-1)+" रन। "+batting(m)+" के सामने "+m.target+" रनों का लक्ष्य।");
+else if(S.screen=="end"&&inn===2){const tie=m.r===m.target-1,win=m.r>=m.target?batting(m):bowling(m);tell(tie?"क्या मुक़ाबला! मैच टाई हो गया है!":"और इसी के साथ "+win+" ने ये मैच जीत लिया! क्या शानदार खेल देखने को मिला।")}};
 
 const baseHome=home;
 home=function(){try{speechSynthesis.cancel()}catch(e){}baseHome()};

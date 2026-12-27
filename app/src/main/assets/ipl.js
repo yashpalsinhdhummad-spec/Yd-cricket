@@ -30,7 +30,7 @@ function swap(t,slot){const xi=[...(XI[t]||defaultXI(t))];view("BENCH","Koni jag
 /* own badges: team colour + short name */
 const basePanel=panel;
 panel=function(html,btns,cls){basePanel(html,btns,cls);
-ui.className=S.screen=="match"&&S.m&&S.m.inn==1?"play":S.screen=="aim"||S.screen=="match"?"bottom":"menu";
+ui.className=S.screen=="match"&&S.m&&userBat(S.m)?"play":S.screen=="aim"||S.screen=="match"?"bottom":"menu";
 for(const b of ui.querySelectorAll("button")){const i=SQ.findIndex(x=>x[1]==b.textContent);if(i<0)continue;const s=document.createElement("span");s.className="badge";s.textContent=SQ[i][0];s.style.background=TEAMS[i][1];b.prepend(s)}};
 
 /* 16:9, turned sideways when the phone is held upright */

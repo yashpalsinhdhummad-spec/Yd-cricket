@@ -3,8 +3,8 @@ const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
 function label(w,h,paint){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");paint(x,w,h);const t=new THREE.CanvasTexture(c);return{c,x,t,m:new THREE.MeshBasicMaterial({map:t,transparent:true})}}
 /* players: shoulders, gloves, jersey number; pads and grill for batters and keeper */
 [striker,runner,bowl,keeper,...field].forEach((p,i)=>{
-const num=p.num=label(128,128,()=>{});let was;p.setNum=v=>{if(v===was)return;was=v;const x=num.x;x.clearRect(0,0,128,128);x.fillStyle="#fff";x.strokeStyle="#000";x.lineWidth=8;x.font="900 84px system-ui";x.textAlign="center";x.strokeText(v,64,96);x.fillText(v,64,96);num.t.needsUpdate=true};p.setNum([18,45,93,8,7,33,63,99,19,77,1,12,27][i]);
-mesh(new THREE.PlaneGeometry(.46,.46),num.m,0,1.5,.37,p.root);
+const num=p.num=label(128,128,()=>{});let was;p.setNum=(v,name="")=>{if(v+name===was)return;was=v+name;const x=num.x;x.clearRect(0,0,128,128);x.fillStyle="#fff";x.strokeStyle="#000";x.lineWidth=8;x.textAlign="center";x.lineWidth=5;x.font="800 26px system-ui";x.strokeText(name,64,28,124);x.fillText(name,64,28,124);x.lineWidth=8;x.font="900 80px system-ui";x.strokeText(v,64,108);x.fillText(v,64,108);num.t.needsUpdate=true};p.setNum([18,45,93,8,7,33,63,99,19,77,1,12,27][i]);
+mesh(new THREE.PlaneGeometry(.6,.6),num.m,0,1.5,.38,p.root);
 [-.36,.36].forEach(x=>mesh(new THREE.SphereGeometry(.14,10,8),p.shirt,x,1.74,0,p.root));
 p.arms.forEach(a=>mesh(box(.18,.18,.18),mat(i<2||i==3?"#f5f5f5":"#b98058"),0,-.82,0,a));
 if(i<2||i==3){p.legs.forEach(l=>mesh(box(.26,.62,.12),mat("#f7f7f2"),0,-.68,-.13,l));
@@ -13,12 +13,12 @@ for(let k=0;k<3;k++)mesh(box(.4,.022,.022),mat("#c9ced8"),0,2.13-k*.08,-.27,p.ro
 const boards=label(512,64,x=>{x.fillStyle="#0b1d51";x.fillRect(0,0,512,64);x.fillStyle="#ffd24a";x.font="900 40px system-ui";x.textAlign="center";x.fillText("★ YD CRICKET ★",256,46)});
 for(let i=0;i<20;i++){const a=i/20*6.283,o=mesh(new THREE.PlaneGeometry(12,1.5),boards.m,Math.sin(a)*47,.9,Math.cos(a)*47);o.lookAt(0,.9,0)}
 const big=label(512,240,()=>{});mesh(new THREE.PlaneGeometry(20,9.4),big.m,0,9,-48);let shown="";
-function bigScreen(){const m=S.m,a=m&&S.screen!="home"?TEAMS[m.inn==1?S.team:m.opp][0]:"YD CRICKET",b=m&&S.screen!="home"?m.r+"/"+m.w:"LEAGUE";if(a+b==shown)return;shown=a+b;const x=big.x;x.fillStyle="#050a18";x.fillRect(0,0,512,240);x.textAlign="center";x.fillStyle="#fff";x.font="800 40px system-ui";x.fillText(a,256,80,480);x.fillStyle="#ffd24a";x.font="900 100px system-ui";x.fillText(b,256,195);big.t.needsUpdate=true}
+function bigScreen(){const m=S.m,a=m&&S.screen!="home"?TEAMS[userBat(m)?S.team:m.opp][0]:"YD CRICKET",b=m&&S.screen!="home"?m.r+"/"+m.w:"LEAGUE";if(a+b==shown)return;shown=a+b;const x=big.x;x.fillStyle="#050a18";x.fillRect(0,0,512,240);x.textAlign="center";x.fillStyle="#fff";x.font="800 40px system-ui";x.fillText(a,256,80,480);x.fillStyle="#ffd24a";x.font="900 100px system-ui";x.fillText(b,256,195);big.t.needsUpdate=true}
 const hemi=sc.children.find(c=>c.isHemisphereLight);
 function sky(){const d=!!cfg.day;sc.background.set(d?"#8fc7f5":"#0a1233");sc.fog.color.set(d?"#8fc7f5":"#0a1233");sun.intensity=d?1.05:.85;if(hemi)hemi.intensity=d?.95:.7}
 /* field setting for your bowling */
 const FIELDS=[["Normal",FP.map(f=>[...f])],["Attack",[[-9,6],[9,5],[-16,14],[14,12],[0,-20],[-12,-14],[13,-15],[4,12],[-4,12]]],["Defend",[[-36,-12],[36,-10],[-34,26],[34,27],[0,-43],[-30,-30],[31,-31],[40,8],[-40,6]]]];
-function setField(i){cfg.field=i;FIELDS[i][1].forEach((f,k)=>FP[k]=[...f]);window.FIELD=S.m&&S.m.inn==2?[0,1,-1][i]:0;store("ydcfg",cfg)}
+function setField(i){cfg.field=i;FIELDS[i][1].forEach((f,k)=>FP[k]=[...f]);window.FIELD=S.m&&!userBat(S.m)?[0,1,-1][i]:0;store("ydcfg",cfg)}
 const baseBowlUI=bowlUI;
 bowlUI=function(){setField(cfg.field||0);baseBowlUI();const b=document.createElement("button");b.textContent="🧤 Field: "+FIELDS[cfg.field][0];b.onclick=()=>{setField((cfg.field+1)%3);bowlUI()};ui.lastChild.append(b)};
 const baseBatUI=batUI;
@@ -72,8 +72,8 @@ const x=y.clone().cross(z);p.bat.quaternion.setFromRotationMatrix(new THREE.Matr
 p.arms.forEach((arm,i)=>{const to=h.clone().addScaledVector(d,i?.12:.02).sub(arm.position),len=Math.hypot(to.x,to.y,to.z);arm.quaternion.setFromUnitVectors(DOWN,to.normalize());arm.scale.set(1,Math.max(.6,Math.min(1.25,len/.8)),1)})}
 function batting(now){
 if(B&&B.shot)stroke={sw:B.sw,a:B.ang||0,loft:B.loft,shot:B.shot,from:B};
-else if(B&&S.m&&S.m.inn==2&&now>=B.t&&(now-B.t)/B.dur>.86&&(!stroke||stroke.from!==B))stroke={sw:now,a:0,shot:"Drive",from:B};
-if(H&&H!==lastH){lastH=H;if(S.m&&S.m.inn==2)stroke={sw:H.t-120,a:H.a,loft:H.h>60,shot:"Drive",from:null}}
+else if(B&&S.m&&!userBat(S.m)&&now>=B.t&&(now-B.t)/B.dur>.86&&(!stroke||stroke.from!==B))stroke={sw:now,a:0,shot:"Drive",from:B};
+if(H&&H!==lastH){lastH=H;if(S.m&&!userBat(S.m))stroke={sw:H.t-120,a:H.a,loft:H.h>60,shot:"Drive",from:null}}
 if(B&&!B.shot&&stroke&&stroke.from!==B)stroke=null;
 const running=H&&(H.n%2||H.n==2)&&now-H.t>450,r=striker.root;
 if(stroke&&!running&&now-stroke.sw<1500){const k=Math.min(1,(now-stroke.sw)/340),a=Math.max(-1.7,Math.min(1.7,stroke.a));
