@@ -45,7 +45,7 @@ const span=(o,a,b)=>{const d=b.clone().sub(a),n=Math.hypot(d.x,d.y,d.z);o.positi
 holdBat=function(dir,grip){p.arms.forEach(a=>a.visible=false);const back=p.root.quaternion.clone().invert(),d=dir.clone().normalize().applyQuaternion(back),h=grip.clone().applyQuaternion(back);
 const y=d.clone().negate(),z=V(0,0,-1).addScaledVector(y,y.z);if(z.lengthSq()<.01)z.set(1,0,0).addScaledVector(y,-y.x);z.normalize();
 /* keep the toe above the grass and both hands within arm's reach */
-for(let n=0;n<4;n++){const toe=h.y+d.y*1.27;if(toe<.03)h.y+=.03-toe;[-1,1].forEach(side=>{const gap=h.clone().addScaledVector(d,side<0?0:.19).sub(V(side*.36,1.72,0)),len=Math.hypot(gap.x,gap.y,gap.z);if(len>.93)h.addScaledVector(gap,-(len-.93)/len)})}
+for(let n=0;n<4;n++){const toe=h.y+d.y*1.27;if(toe<.12)h.y+=.12-toe;[-1,1].forEach(side=>{const gap=h.clone().addScaledVector(d,side<0?0:.19).sub(V(side*.36,1.72,0)),len=Math.hypot(gap.x,gap.y,gap.z);if(len>.93)h.addScaledVector(gap,-(len-.93)/len)})}
 p.bat.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(y.clone().cross(z),y,z));p.bat.position.copy(h);
 arms.forEach(a=>{const s=V(a.side*.36,1.72,0),w=h.clone().addScaledVector(d,a.side<0?0:.19),to=w.clone().sub(s),n=Math.hypot(to.x,to.y,to.z)||1,bend=Math.sqrt(Math.max(0,L*L-n*n/4));
 const pole=V(a.side,-.7,.2),u=to.clone().multiplyScalar(1/n);pole.addScaledVector(u,-pole.dot(u)).normalize();
